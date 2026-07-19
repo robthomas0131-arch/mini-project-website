@@ -1,0 +1,80 @@
+// Mobile menu toggle
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector(".nav");
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("open");
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+  });
+}
+
+// Live date and time on Home page
+const dateTimeEl = document.getElementById("dateTime");
+
+function updateDateTime() {
+  if (dateTimeEl) {
+    const now = new Date();
+    dateTimeEl.textContent = now.toLocaleString();
+  }
+}
+
+updateDateTime();
+setInterval(updateDateTime, 1000);
+
+// Contact form validation
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const subject = document.getElementById("subject");
+    const message = document.getElementById("message");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const subjectError = document.getElementById("subjectError");
+    const messageError = document.getElementById("messageError");
+    const formSuccess = document.getElementById("formSuccess");
+
+    let isValid = true;
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    subjectError.textContent = "";
+    messageError.textContent = "";
+    formSuccess.textContent = "";
+
+    if (name.value.trim() === "") {
+      nameError.textContent = "Please enter your name.";
+      isValid = false;
+    }
+
+    if (email.value.trim() === "") {
+      emailError.textContent = "Please enter your email.";
+      isValid = false;
+    } else if (!email.value.includes("@")) {
+      emailError.textContent = "Please enter a valid email address.";
+      isValid = false;
+    }
+
+    if (subject.value.trim() === "") {
+      subjectError.textContent = "Please enter a subject.";
+      isValid = false;
+    }
+
+    if (message.value.trim().length < 10) {
+      messageError.textContent = "Message should be at least 10 characters long.";
+      isValid = false;
+    }
+
+    if (isValid) {
+      formSuccess.textContent = "Message sent successfully! This is a demo validation.";
+      contactForm.reset();
+    }
+  });
+}
